@@ -356,6 +356,88 @@
             transform: rotate(180deg);
             color: #85c6e2;
         }
+
+        /* ===== Sección Socios Fundadores y Líderes ===== */
+        .leader-tab-btn {
+            transition: all 0.25s ease;
+        }
+
+        .leader-tab-btn.active {
+            background: linear-gradient(135deg, rgba(133, 198, 226, 0.2), rgba(218, 165, 32, 0.2));
+            border-color: #85c6e2;
+            color: #ffffff;
+            box-shadow: 0 0 20px rgba(133, 198, 226, 0.25);
+        }
+
+        .leader-card {
+            transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .leader-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .leader-card.is-founder:hover {
+            border-color: rgba(218, 165, 32, 0.65);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 25px rgba(218, 165, 32, 0.15);
+        }
+
+        .leader-card.is-leader:hover {
+            border-color: rgba(133, 198, 226, 0.65);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 25px rgba(133, 198, 226, 0.15);
+        }
+
+        .leader-video-wrap {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            background: #030b16;
+            overflow: hidden;
+        }
+
+        .leader-video-wrap video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .leader-play-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(to top, rgba(6, 18, 34, 0.85) 0%, rgba(6, 18, 34, 0.35) 55%, rgba(6, 18, 34, 0.2) 100%);
+            cursor: pointer;
+            transition: background 0.3s ease, opacity 0.3s ease;
+            z-index: 10;
+        }
+
+        .leader-play-overlay:hover {
+            background: linear-gradient(to top, rgba(6, 18, 34, 0.72) 0%, rgba(6, 18, 34, 0.2) 55%, rgba(6, 18, 34, 0.1) 100%);
+        }
+
+        .leader-play-overlay.is-hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .leader-bio-extra {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, opacity 0.35s ease;
+            opacity: 0;
+        }
+
+        .leader-card.bio-expanded .leader-bio-extra {
+            max-height: 800px;
+            opacity: 1;
+        }
+
+        .leader-card.bio-expanded .leader-bio-chevron {
+            transform: rotate(180deg);
+        }
     </style>
 </head>
 
@@ -409,6 +491,8 @@
                             Recibes</a>
                         <a href="#resultados" id="nav-resultados-desktop"
                             class="hidden text-gray-300 hover:text-brand-neon font-medium transition hover:-translate-y-0.5 transform text-sm">Resultados</a>
+                        <a href="#fundadores-lideres"
+                            class="text-gray-300 hover:text-brand-neon font-medium transition hover:-translate-y-0.5 transform text-sm">Liderazgo</a>
                         <a href="#oportunidad"
                             class="text-brand-gold hover:text-white transition font-bold drop-shadow-md text-sm">La
                             Oportunidad</a>
@@ -445,6 +529,9 @@
                     <a href="#vehiculo"
                         class="block px-3 py-2 text-base font-medium text-gray-300 hover:bg-gray-800 hover:text-brand-neon transition">FREEVIA
                         &amp; TURYVIA</a>
+                    <a href="#fundadores-lideres"
+                        class="block px-3 py-2 text-base font-medium text-gray-300 hover:bg-gray-800 hover:text-brand-neon transition">Fundadores
+                        y Líderes</a>
                     <a href="#faq"
                         class="block px-3 py-2 text-base font-medium text-gray-300 hover:bg-gray-800 hover:text-brand-neon transition">Preguntas
                         Frecuentes</a>
@@ -1196,8 +1283,92 @@
             </div>
         </section>
 
+        <!-- NUEVA SECCIÓN: SOCIOS FUNDADORES Y LÍDERES DE FREEVIA -->
+        <section id="fundadores-lideres" class="py-24 bg-brand-dark border-t border-gray-800 cyber-grid relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center mb-12 reveal-fade-up">
+                    <div
+                        class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-gold/10 border border-brand-gold/30 text-brand-gold font-bold text-xs uppercase tracking-widest mb-4">
+                        <i class="fas fa-crown"></i> Respaldo y Liderazgo Real
+                    </div>
+                    <h2 class="text-3xl md:text-5xl font-tech text-white mb-4">
+                        Socios Fundadores y <span
+                            class="text-transparent bg-clip-text bg-gradient-to-r from-brand-neon to-brand-gold">Líderes
+                            de FREEVIA</span>
+                    </h2>
+                    <p class="text-lg text-gray-400 max-w-3xl mx-auto">
+                        Conoce directamente a los fundadores que impulsan la visión global de FREEVIA y a los líderes
+                        que acompañan tu crecimiento en educación, turismo e Inteligencia Artificial.
+                    </p>
+
+                    <!-- Filtros Interactivos -->
+                    <div class="flex flex-wrap justify-center gap-3 mt-8" role="tablist"
+                        aria-label="Filtrar por fundadores o líderes">
+                        <button type="button" data-team-filter="all"
+                            class="leader-tab-btn active px-5 py-2.5 rounded-full border border-gray-700 bg-brand-panel/80 text-sm font-semibold text-gray-300 hover:border-brand-neon hover:text-white">
+                            <i class="fas fa-users mr-2 text-brand-neon"></i>Todos (7)
+                        </button>
+                        <button type="button" data-team-filter="fundadores"
+                            class="leader-tab-btn px-5 py-2.5 rounded-full border border-gray-700 bg-brand-panel/80 text-sm font-semibold text-gray-300 hover:border-brand-gold hover:text-white">
+                            <i class="fas fa-crown mr-2 text-brand-gold"></i>Socios Fundadores (3)
+                        </button>
+                        <button type="button" data-team-filter="lideres"
+                            class="leader-tab-btn px-5 py-2.5 rounded-full border border-gray-700 bg-brand-panel/80 text-sm font-semibold text-gray-300 hover:border-brand-neon hover:text-white">
+                            <i class="fas fa-star mr-2 text-brand-neon"></i>Líderes FREEVIA (4)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bloque 1: Socios Fundadores -->
+                <div id="bloque-fundadores" class="mb-16">
+                    <div class="flex items-center gap-4 mb-8">
+                        <div class="flex items-center gap-3">
+                            <span
+                                class="w-10 h-10 rounded-xl bg-brand-gold/15 border border-brand-gold/40 flex items-center justify-center text-brand-gold">
+                                <i class="fas fa-crown"></i>
+                            </span>
+                            <div>
+                                <h3 class="text-2xl md:text-3xl font-tech text-white">Socios Fundadores</h3>
+                                <p class="text-xs text-brand-gold uppercase tracking-widest font-semibold">Visión,
+                                    Dirección y Respaldo Corporativo</p>
+                            </div>
+                        </div>
+                        <div class="hidden sm:block flex-1 h-px bg-gradient-to-r from-brand-gold/40 to-transparent">
+                        </div>
+                    </div>
+
+                    <div id="grid-fundadores" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <!-- Tarjetas de Socios Fundadores generadas dinámicamente -->
+                    </div>
+                </div>
+
+                <!-- Bloque 2: Líderes FREEVIA -->
+                <div id="bloque-lideres">
+                    <div class="flex items-center gap-4 mb-8">
+                        <div class="flex items-center gap-3">
+                            <span
+                                class="w-10 h-10 rounded-xl bg-brand-neon/15 border border-brand-neon/40 flex items-center justify-center text-brand-neon">
+                                <i class="fas fa-rocket"></i>
+                            </span>
+                            <div>
+                                <h3 class="text-2xl md:text-3xl font-tech text-white">Líderes de FREEVIA</h3>
+                                <p class="text-xs text-brand-neon uppercase tracking-widest font-semibold">Educación,
+                                    Comunidad, Turismo e Inteligencia Artificial</p>
+                            </div>
+                        </div>
+                        <div class="hidden sm:block flex-1 h-px bg-gradient-to-r from-brand-neon/40 to-transparent">
+                        </div>
+                    </div>
+
+                    <div id="grid-lideres" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- Tarjetas de Líderes generadas dinámicamente -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- NUEVA SECCIÓN: PREGUNTAS FRECUENTES (MANEJO DE OBJECIONES) -->
-        <section id="faq" class="py-20 bg-brand-dark border-t border-gray-800">
+        <section id="faq" class="py-20 bg-[#08192e] border-t border-gray-800">
             <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center mb-12 reveal-fade-up">
                     <h2 class="text-sm font-bold text-brand-neon tracking-widest uppercase mb-2">Claridad Total</h2>
@@ -1291,7 +1462,7 @@
 
         <!-- CTA Final -->
         <section id="contacto"
-            class="py-24 relative overflow-hidden bg-[#08192e] border-t border-gray-800 flex justify-center items-center text-center">
+            class="py-24 relative overflow-hidden bg-brand-dark border-t border-gray-800 flex justify-center items-center text-center">
             <div class="absolute w-[500px] h-[500px] bg-brand-neon/10 rounded-full blur-[120px] pointer-events-none">
             </div>
 
@@ -1646,6 +1817,252 @@
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape' && lightbox.classList.contains('open')) cerrarLightbox();
         });
+
+        // ==========================================
+        // SECCIÓN SOCIOS FUNDADORES Y LÍDERES DE FREEVIA
+        // (Alojado en BunnyCDN: storage_business/edissonfreevia-704577 y registrado en Firestore storage_business)
+        // ==========================================
+        const BUNNY_EQUIPO_BASE = 'https://cdn.nexflow.chat/storage_business/edissonfreevia-704577';
+        const EQUIPO_FREEVIA = {
+            fundadores: [
+                {
+                    id: 'edisson-forero',
+                    nombre: 'Edisson Forero',
+                    cargo: 'Socio Fundador y CEO de FREEVIA',
+                    etiqueta: 'Socio Fundador',
+                    foto: `${BUNNY_EQUIPO_BASE}/freevia_equipo_edisson-forero.jpg`,
+                    poster: `${BUNNY_EQUIPO_BASE}/freevia_equipo_edisson-forero-poster.jpg`,
+                    video: `${BUNNY_EQUIPO_BASE}/freevia_equipo_edisson-forero.mp4`,
+                    bioCorta: 'Ingeniero Electrónico bogotano y emprendedor digital desde 2016. Tras recorrer 12 países y dirigir proyectos empresariales, lidera FREEVIA con el propósito de construir una de las comunidades viajeras más grandes de Latinoamérica integrando educación, viajes e ingresos digitales.',
+                    bioCompleta: 'Desde 2016 decidió apostarle al emprendimiento digital y descubrió que el verdadero valor de un negocio está en su capacidad de transformar la vida de las personas. Como socio fundador y CEO de FREEVIA, impulsa un ecosistema donde miles de personas desarrollan nuevas habilidades, amplían sus posibilidades económicas y disfrutan del mundo.',
+                    lema: '“Los grandes resultados no son producto de la casualidad, sino de la disciplina, la visión y la constancia.”'
+                },
+                {
+                    id: 'francisco-javier-rosero',
+                    nombre: 'Francisco Javier Rosero',
+                    cargo: 'CEO & Fundador de FREEVIA.club',
+                    etiqueta: 'Socio Fundador',
+                    foto: `${BUNNY_EQUIPO_BASE}/freevia_equipo_francisco-javier-rosero.jpg`,
+                    poster: `${BUNNY_EQUIPO_BASE}/freevia_equipo_francisco-javier-rosero-poster.jpg`,
+                    video: `${BUNNY_EQUIPO_BASE}/freevia_equipo_francisco-javier-rosero.mp4`,
+                    bioCorta: 'Emprendedor nariñense, estratega de ventas y constructor de organizaciones con más de 16 años de experiencia en Network Marketing. Inició su primer negocio a los 14 años y hoy lidera la visión global de crear el club de viajes más poderoso del mundo.',
+                    bioCompleta: 'Nacido y criado en el campo, forjó su carácter desde abajo hasta construir equipos nacionales e internacionales de alto rendimiento. Como CEO y fundador de FREEVIA.club, su propósito es conectar a millones de personas mediante la educación digital, los viajes y el emprendimiento con propósito.',
+                    lema: '“Los sueños no tienen límites cuando tienes visión, determinación y el coraje de comenzar.”'
+                },
+                {
+                    id: 'vicente-lopez',
+                    nombre: 'Vicente López López',
+                    cargo: 'CEO y Socio Cofundador de FREEVIA',
+                    etiqueta: 'Socio Cofundador',
+                    foto: `${BUNNY_EQUIPO_BASE}/freevia_equipo_vicente-lopez.jpg`,
+                    poster: `${BUNNY_EQUIPO_BASE}/freevia_equipo_vicente-lopez-poster.jpg`,
+                    video: `${BUNNY_EQUIPO_BASE}/freevia_equipo_vicente-lopez.mp4`,
+                    bioCorta: 'Empresario y líder con amplia trayectoria en ventas, emprendimiento y mercadeo en red. Apasionado por el desarrollo humano y el servicio, coimpulsa FREEVIA para hacer del turismo una oportunidad accesible donde las personas viajen, aprendan y crezcan.',
+                    bioCompleta: 'Junto a Edisson Forero y Francisco Javier Rosero, trabaja con una profunda vocación de servicio para consolidar una comunidad de viajeros con propósito, brindando a cada socio herramientas concretas para descubrir nuevos destinos y abrir nuevas oportunidades para su futuro.',
+                    lema: '“Los grandes cambios comienzan cuando alguien se atreve a creer que una vida diferente es posible.”'
+                }
+            ],
+            lideres: [
+                {
+                    id: 'cattaleya-reyes',
+                    nombre: 'Cattaleya Reyes',
+                    cargo: 'Directora del Sistema Educativo | Coach y Conferencista',
+                    etiqueta: 'Líder FREEVIA',
+                    foto: `${BUNNY_EQUIPO_BASE}/freevia_equipo_cattaleya-reyes.jpg`,
+                    poster: `${BUNNY_EQUIPO_BASE}/freevia_equipo_cattaleya-reyes-poster.jpg`,
+                    video: `${BUNNY_EQUIPO_BASE}/freevia_equipo_cattaleya-reyes.mp4`,
+                    bioCorta: 'Profesional multidisciplinaria con formación en Coaching Ontológico, Teología Pastoral y Administración Empresarial. Dirige el sistema educativo de FREEVIA y lidera procesos de transformación a través del programa Hábitos Atómicos.',
+                    bioCompleta: 'Con experiencia como presentadora, Event Planner y directora de programas educativos, conecta el conocimiento con la acción y el bienestar integral con la productividad, impulsando el desarrollo de nuevas competencias y el liderazgo con propósito en toda la comunidad.',
+                    lema: '“Liderazgo con propósito. Crecimiento con sentido.”'
+                },
+                {
+                    id: 'cecilia-valencia',
+                    nombre: 'Cecilia Valencia',
+                    cargo: 'Líder FREEVIA & Proyectos de Turismo TURYVIA',
+                    etiqueta: 'Líder FREEVIA',
+                    foto: `${BUNNY_EQUIPO_BASE}/freevia_equipo_cecilia-valencia.jpg`,
+                    poster: `${BUNNY_EQUIPO_BASE}/freevia_equipo_cecilia-valencia-poster.jpg`,
+                    video: `${BUNNY_EQUIPO_BASE}/freevia_equipo_cecilia-valencia.mp4`,
+                    bioCorta: 'Madre de tres hijos, emprendedora incansable y promotora de experiencias turísticas con FREEVIA y TURYVIA. Tras sacar adelante a su hogar con esfuerzo y perseverancia, hoy viaja, aprende y trabaja desde cualquier lugar inspirando a otras mujeres.',
+                    bioCompleta: 'Su mayor motivación es demostrar a mujeres y madres cabeza de familia que existen nuevas alternativas para generar ingresos sin sacrificar el tiempo con sus seres queridos, disfrutando hoy de ser una hija presente junto a su madre de 96 años.',
+                    lema: '“Con decisión, perseverancia, fe y nuevas oportunidades, ¡sí se puede transformar la vida!”'
+                },
+                {
+                    id: 'jenny-paniagua',
+                    nombre: 'Jenny Paniagua',
+                    cargo: 'Líder Top Mundial | Emprendedora y Mentora',
+                    etiqueta: 'Líder Top Mundial',
+                    foto: `${BUNNY_EQUIPO_BASE}/freevia_equipo_jenny-paniagua.jpg`,
+                    poster: `${BUNNY_EQUIPO_BASE}/freevia_equipo_jenny-paniagua-poster.jpg`,
+                    video: `${BUNNY_EQUIPO_BASE}/freevia_equipo_jenny-paniagua.mp4`,
+                    bioCorta: 'Madre cabeza de hogar y Líder Top Mundial apasionada por transformar vidas. Decidió dejar atrás un empleo en el transporte urbano para emprender desde casa, estar presente en la crianza de su hijo e impactar a miles de familias.',
+                    bioCompleta: 'Con disciplina, aprendizaje constante y visión en la industria del marketing en red, convirtió sus desafíos en un propósito de vida: ayudar a otras familias a creer en sí mismas y construir oportunidades reales con resultados que transformen su futuro.',
+                    lema: '“No importa de dónde venimos, sino las decisiones que tomamos para transformar nuestro futuro.”'
+                },
+                {
+                    id: 'jovert-navarro',
+                    nombre: 'Jovert Navarro',
+                    cargo: 'Líder Independiente FREEVIA | CEO de NexFlow IA',
+                    etiqueta: 'Líder Tecnología & IA',
+                    foto: `${BUNNY_EQUIPO_BASE}/freevia_equipo_jovert-navarro.jpg`,
+                    poster: `${BUNNY_EQUIPO_BASE}/freevia_equipo_jovert-navarro-poster.jpg`,
+                    video: `${BUNNY_EQUIPO_BASE}/freevia_equipo_jovert-navarro.mp4`,
+                    bioCorta: 'CEO de NexFlow y especialista en Inteligencia Artificial, automatizaciones de negocios y marketing digital. Une su infraestructura tecnológica a FREEVIA y TURYVIA para dotar a la comunidad de Agentes IA en WhatsApp, Mentor IA y sistemas duplicables 24/7.',
+                    bioCompleta: 'Su misión como líder independiente es fusionar el liderazgo humano con la escalabilidad de la Inteligencia Artificial, acompañando personalmente a los socios en la estrategia comercial, Meta Ads, instalación de sistemas con IA e impulso a aliados de micro-turismo en TURYVIA.',
+                    lema: '“Liderazgo humano unido a la escalabilidad de la Inteligencia Artificial para multiplicar resultados.”'
+                }
+            ]
+        };
+
+        function crearTarjetaEquipo(persona, esFundador) {
+            const card = document.createElement('article');
+            const badgeStyle = esFundador
+                ? 'bg-brand-gold/15 border-brand-gold/40 text-brand-gold'
+                : 'bg-brand-neon/15 border-brand-neon/40 text-brand-neon';
+            const ringStyle = esFundador
+                ? 'border-brand-gold shadow-[0_0_20px_rgba(218,165,32,0.35)]'
+                : 'border-brand-neon shadow-[0_0_20px_rgba(133,198,226,0.35)]';
+            const accentIcon = esFundador ? 'fa-crown' : 'fa-star';
+            const playAccent = esFundador
+                ? 'bg-brand-gold/90 text-brand-dark group-hover/play:bg-white'
+                : 'bg-brand-neon/90 text-brand-dark group-hover/play:bg-white';
+
+            card.className = `leader-card ${esFundador ? 'is-founder' : 'is-leader'} bg-brand-panel border border-gray-800 rounded-2xl overflow-hidden flex flex-col shadow-2xl`;
+            card.innerHTML = `
+                <div class="leader-video-wrap">
+                    <video
+                        class="equipo-video"
+                        src="${persona.video}"
+                        poster="${persona.poster}"
+                        playsinline
+                        preload="none">
+                    </video>
+                    <button type="button" class="leader-play-overlay group/play" aria-label="Reproducir video de ${persona.nombre}">
+                        <span class="w-16 h-16 rounded-full ${playAccent} flex items-center justify-center shadow-[0_0_25px_rgba(0,0,0,0.6)] transition-transform duration-300 group-hover/play:scale-110 mb-3">
+                            <i class="fas fa-play text-xl ml-1"></i>
+                        </span>
+                        <span class="px-3.5 py-1 rounded-full bg-brand-dark/80 border border-white/15 text-xs font-semibold text-white tracking-wide backdrop-blur-sm">
+                            <i class="fas fa-video mr-1.5 ${esFundador ? 'text-brand-gold' : 'text-brand-neon'}"></i>Ver mensaje de bienvenida
+                        </span>
+                    </button>
+                </div>
+
+                <div class="p-6 md:p-7 flex-1 flex flex-col">
+                    <div class="flex items-center gap-4 mb-5">
+                        <button type="button" class="leader-photo-btn w-16 h-16 sm:w-20 sm:h-20 rounded-full border-2 ${ringStyle} overflow-hidden flex-shrink-0 cursor-zoom-in focus:outline-none group/avatar" aria-label="Ampliar foto de ${persona.nombre}">
+                            <img src="${persona.foto}" alt="${persona.nombre}" loading="lazy"
+                                class="w-full h-full object-cover object-top transition duration-500 group-hover/avatar:scale-110">
+                        </button>
+                        <div class="min-w-0">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border ${badgeStyle} text-[11px] font-bold uppercase tracking-wider mb-1.5">
+                                <i class="fas ${accentIcon} text-[10px]"></i>${persona.etiqueta}
+                            </span>
+                            <h4 class="text-xl font-tech text-white leading-tight">${persona.nombre}</h4>
+                            <p class="text-xs sm:text-sm text-gray-400 mt-0.5 leading-snug">${persona.cargo}</p>
+                        </div>
+                    </div>
+
+                    <p class="text-sm text-gray-300 leading-relaxed mb-3">
+                        ${persona.bioCorta}
+                    </p>
+
+                    <div class="leader-bio-extra">
+                        <p class="text-sm text-gray-400 leading-relaxed mb-3 pt-2 border-t border-gray-800/80">
+                            ${persona.bioCompleta}
+                        </p>
+                    </div>
+
+                    <blockquote class="text-xs italic ${esFundador ? 'text-brand-gold/90 border-brand-gold/40' : 'text-brand-neon/90 border-brand-neon/40'} border-l-2 pl-3 py-0.5 my-3">
+                        ${persona.lema}
+                    </blockquote>
+
+                    <div class="mt-auto pt-3 border-t border-gray-800/80 flex items-center justify-between">
+                        <button type="button" class="leader-bio-toggle inline-flex items-center gap-2 text-xs font-semibold ${esFundador ? 'text-brand-gold hover:text-white' : 'text-brand-neon hover:text-white'} transition">
+                            <span class="leader-bio-toggle-text">Leer historia completa</span>
+                            <i class="fas fa-chevron-down text-[10px] transition-transform duration-300 leader-bio-chevron"></i>
+                        </button>
+                        <span class="text-[11px] text-gray-500 flex items-center gap-1">
+                            <i class="fas fa-check-circle text-brand-green"></i>FREEVIA Oficial
+                        </span>
+                    </div>
+                </div>
+            `;
+
+            const video = card.querySelector('.equipo-video');
+            const overlay = card.querySelector('.leader-play-overlay');
+            const photoBtn = card.querySelector('.leader-photo-btn');
+            const bioToggle = card.querySelector('.leader-bio-toggle');
+            const bioToggleText = card.querySelector('.leader-bio-toggle-text');
+
+            overlay.addEventListener('click', () => {
+                overlay.classList.add('is-hidden');
+                video.controls = true;
+                video.play().catch(() => {});
+            });
+
+            video.addEventListener('play', () => {
+                overlay.classList.add('is-hidden');
+                video.controls = true;
+                document.querySelectorAll('video').forEach(other => {
+                    if (other !== video && !other.paused) {
+                        other.pause();
+                    }
+                });
+            });
+
+            video.addEventListener('ended', () => {
+                overlay.classList.remove('is-hidden');
+                video.controls = false;
+            });
+
+            photoBtn.addEventListener('click', () => abrirLightbox(persona.foto));
+
+            bioToggle.addEventListener('click', () => {
+                const expanded = card.classList.toggle('bio-expanded');
+                bioToggleText.textContent = expanded ? 'Mostrar menos' : 'Leer historia completa';
+            });
+
+            return card;
+        }
+
+        function inicializarSeccionFundadoresYLideres() {
+            const gridFundadores = document.getElementById('grid-fundadores');
+            const gridLideres = document.getElementById('grid-lideres');
+            const bloqueFundadores = document.getElementById('bloque-fundadores');
+            const bloqueLideres = document.getElementById('bloque-lideres');
+
+            if (!gridFundadores || !gridLideres) return;
+
+            EQUIPO_FREEVIA.fundadores.forEach(p => gridFundadores.appendChild(crearTarjetaEquipo(p, true)));
+            EQUIPO_FREEVIA.lideres.forEach(p => gridLideres.appendChild(crearTarjetaEquipo(p, false)));
+
+            document.querySelectorAll('.leader-tab-btn').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const filter = tab.getAttribute('data-team-filter');
+                    document.querySelectorAll('.leader-tab-btn').forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+
+                    // Pausar videos al cambiar filtro para evitar audio en secciones ocultas
+                    document.querySelectorAll('.equipo-video').forEach(v => {
+                        if (!v.paused) v.pause();
+                    });
+
+                    if (filter === 'fundadores') {
+                        bloqueFundadores.classList.remove('hidden', 'mb-16');
+                        bloqueLideres.classList.add('hidden');
+                    } else if (filter === 'lideres') {
+                        bloqueFundadores.classList.add('hidden');
+                        bloqueLideres.classList.remove('hidden');
+                    } else {
+                        bloqueFundadores.classList.remove('hidden');
+                        bloqueFundadores.classList.add('mb-16');
+                        bloqueLideres.classList.remove('hidden');
+                    }
+                });
+            });
+        }
+
+        inicializarSeccionFundadoresYLideres();
     </script>
 </body>
 
